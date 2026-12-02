@@ -1,0 +1,42 @@
+---
+title: "ERL Figure 1 - Sankey of current vs potential fuel mix"
+output: html_notebook
+---
+
+Run from this folder (RStudio/knitr use the .Rmd's folder as the working directory).
+Input: `sankey_wp.xlsx` (sheets `nodes` and `links`) in this folder.
+Output: `sankey_fig1.html` and `sankey_fig1.png` written to this folder.
+
+```{r}
+library(networkD3)
+library(dplyr)
+library(readxl)
+# A connection data frame is a list of flows with intensity for each flow
+links <- read_excel("sankey_wp.xlsx", sheet = "links")
+# Node data frame: every entity involved in the flow
+nodes <- read_excel("sankey_wp.xlsx", sheet = "nodes")
+my_color <- 'd3.scaleOrdinal() .domain(["c", "u","m"]) .range(["yellow", "darkbrown","orange"])'
+```
+
+```{r}
+# Make the Network
+p <- sankeyNetwork(Links = links, Nodes = nodes,
+                   Source = "source", Target = "target",
+                   Value = "value_perc", NodeID = "name",
+                   colourScale = my_color, NodeGroup = "group",
+                   sinksRight = FALSE)
+p
+```
+
+```{r}
+# Save the figure
+htmlwidgets::saveWidget(p, "sankey_fig1.html", selfcontained = TRUE)
+
+# PNG export needs the webshot2 package (install.packages("webshot2")) and Chrome
+if (requireNamespace("webshot2", quietly = TRUE)) {
+  webshot2::webshot("sankey_fig1.html", "sankey_fig1.png",
+                    vwidth = 1550, vheight = 950, zoom = 2)
+} else {
+  message("webshot2 not installed: open sankey_fig1.html and export, or install webshot2")
+}
+```
