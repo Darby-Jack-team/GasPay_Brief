@@ -5,7 +5,7 @@ FIGURE 1  Sankey: current -> potential fuel mix (2021 CHAP national survey)
   Run:     open fig1_sankey/white_paper_sankey.Rmd in RStudio and Run All (or knit)
   Needs:   R packages networkD3, readxl, dplyr, htmlwidgets (+ webshot2 for the PNG)
   Input:   sankey_wp.xlsx  -- sheets "nodes" (labels, %, colour group) and "links"
-           (source -> target). Values were entered by hand; raw n's in "links_check",
+           (source -> target). Values from Gill-Wiehl et al. 2026; raw n's in "links_check",
            weighted stove cross-tab in "Sheet2".
   Output:  sankey_fig1.html, sankey_fig1.png
 
